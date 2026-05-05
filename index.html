@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mahmoud Moamen — PE Teacher & Coach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    /* ─── CSS Variables & Reset ─────────────────────────────────── */
+    :root {
+      --forest:    #1a3a2e;
+      --leaf:      #2d6a4f;
+      --mint:      #52b788;
+      --sage:      #95d5b2;
+      --cream:     #f8f4ee;
+      --sand:      #e9dfd0;
+      --charcoal:  #1c1c1c;
+      --warm-gray: #6b6360;
+      --white:     #ffffff;
+
+      --font-display: 'DM Serif Display', Georgia, serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --radius-sm: 6px;
+      --radius-md: 14px;
+      --radius-lg: 28px;
+
+      --shadow-card: 0 4px 24px rgba(26,58,46,.10);
+      --shadow-hover: 0 12px 40px rgba(26,58,46,.18);
+
+      --transition: .3s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--cream);
+      color: var(--charcoal);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { color: inherit; text-decoration: none; }
+
+    /* ─── Utility ───────────────────────────────────────────────── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--mint);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--forest);
+      line-height: 1.15;
+      margin-bottom: 48px;
+    }
+
+    section { padding: 100px 0; }
+
+    /* ─── Nav ───────────────────────────────────────────────────── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      padding: 18px 0;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(248,244,238,.92);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 rgba(0,0,0,.07);
+    }
+    #navbar .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--forest);
+    }
+    .nav-links {
+      display: flex; gap: 36px; list-style: none;
+    }
+    .nav-links a {
+      font-size: .88rem;
+      font-weight: 500;
+      color: var(--warm-gray);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--leaf); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--forest);
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav overlay */
+    .mobile-nav {
+      display: none; position: fixed; inset: 0; z-index: 800;
+      background: var(--forest);
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 36px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: var(--font-display);
+      font-size: 2rem; color: var(--cream);
+    }
+
+    /* ─── Hero ──────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      background: linear-gradient(160deg, var(--forest) 0%, #25503d 60%, var(--leaf) 100%);
+      position: relative; overflow: hidden;
+    }
+
+    /* Decorative blobs */
+    #hero::before {
+      content: '';
+      position: absolute; top: -120px; right: -120px;
+      width: 520px; height: 520px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(82,183,136,.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #hero::after {
+      content: '';
+      position: absolute; bottom: -80px; left: -80px;
+      width: 380px; height: 380px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(149,213,178,.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 700px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: .78rem; font-weight: 500; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--sage);
+      margin-bottom: 28px;
+    }
+    .hero-badge i { font-size: .7rem; }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--sage);
+    }
+
+    .hero-summary {
+      font-size: 1.1rem; font-weight: 300;
+      color: rgba(255,255,255,.78);
+      max-width: 520px;
+      margin-bottom: 44px;
+      line-height: 1.8;
+    }
+
+    .hero-cta {
+      display: flex; flex-wrap: wrap; gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 30px;
+      border-radius: 100px;
+      font-size: .92rem; font-weight: 500;
+      cursor: pointer; transition: var(--transition);
+      border: none;
+    }
+    .btn-primary {
+      background: var(--mint);
+      color: var(--forest);
+    }
+    .btn-primary:hover {
+      background: var(--sage); transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(82,183,136,.4);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,.4);
+      color: var(--white);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,.1); transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      margin-top: 60px;
+      display: flex; gap: 48px;
+    }
+    .stat-item { color: var(--white); }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      line-height: 1;
+      color: var(--sage);
+    }
+    .stat-label {
+      font-size: .78rem; font-weight: 400;
+      color: rgba(255,255,255,.55);
+      margin-top: 4px;
+      letter-spacing: .06em;
+    }
+
+    /* ─── About ─────────────────────────────────────────────────── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-card {
+      background: var(--forest);
+      border-radius: var(--radius-lg);
+      padding: 48px 40px;
+      color: var(--white);
+    }
+    .about-card-icon {
+      width: 56px; height: 56px;
+      background: rgba(82,183,136,.2);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; color: var(--mint);
+      margin-bottom: 24px;
+    }
+    .about-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem; margin-bottom: 12px;
+    }
+    .about-card p {
+      font-size: .92rem; color: rgba(255,255,255,.7); line-height: 1.8;
+    }
+    .about-float {
+      position: absolute; bottom: -24px; right: -24px;
+      background: var(--mint);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      color: var(--forest);
+      font-weight: 600;
+    }
+    .about-float .num {
+      font-family: var(--font-display);
+      font-size: 2rem; line-height: 1;
+    }
+    .about-float .lbl { font-size: .75rem; margin-top: 4px; }
+
+    .about-text p {
+      color: var(--warm-gray);
+      margin-bottom: 18px;
+      font-size: .98rem;
+    }
+    .about-highlights {
+      display: flex; flex-direction: column; gap: 12px;
+      margin-top: 28px;
+    }
+    .highlight-item {
+      display: flex; align-items: center; gap: 12px;
+      font-size: .9rem; color: var(--charcoal); font-weight: 500;
+    }
+    .highlight-item i { color: var(--mint); width: 18px; text-align: center; }
+
+    /* ─── Skills ────────────────────────────────────────────────── */
+    #skills { background: var(--cream); }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+    }
+    .skill-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+    }
+    .skill-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+    .skill-card-header {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 24px;
+    }
+    .skill-icon {
+      width: 46px; height: 46px;
+      background: var(--cream);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; color: var(--leaf);
+    }
+    .skill-card h3 { font-family: var(--font-display); font-size: 1.15rem; color: var(--forest); }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      background: var(--cream);
+      border: 1px solid var(--sand);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: .78rem; font-weight: 500;
+      color: var(--warm-gray);
+    }
+
+    /* Skill bars */
+    .skill-bar-wrap { margin-bottom: 14px; }
+    .skill-bar-label {
+      display: flex; justify-content: space-between;
+      font-size: .82rem; font-weight: 500;
+      color: var(--charcoal); margin-bottom: 6px;
+    }
+    .skill-bar-track {
+      height: 6px; background: var(--cream); border-radius: 100px; overflow: hidden;
+    }
+    .skill-bar-fill {
+      height: 100%; border-radius: 100px;
+      background: linear-gradient(90deg, var(--leaf), var(--mint));
+      transform-origin: left;
+      animation: fillBar .9s ease forwards;
+    }
+    @keyframes fillBar { from { width: 0 !important; } }
+
+    /* ─── Experience ────────────────────────────────────────────── */
+    #experience { background: var(--white); }
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 8px; top: 6px; bottom: 6px;
+      width: 2px; background: var(--sand);
+    }
+    .timeline-item { position: relative; margin-bottom: 52px; }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-dot {
+      position: absolute; left: -28px; top: 6px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--mint);
+      border: 3px solid var(--white);
+      box-shadow: 0 0 0 2px var(--mint);
+    }
+    .timeline-meta {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 12px;
+    }
+    .timeline-date {
+      font-size: .78rem; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--mint);
+      background: rgba(82,183,136,.1);
+      padding: 4px 12px; border-radius: 100px;
+    }
+    .timeline-company {
+      font-size: .85rem; color: var(--warm-gray);
+    }
+    .timeline-company i { margin-right: 5px; }
+    .timeline-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem; color: var(--forest); margin-bottom: 14px;
+    }
+    .timeline-desc {
+      color: var(--warm-gray); font-size: .93rem; line-height: 1.75;
+    }
+    .timeline-bullets { list-style: none; margin-top: 12px; }
+    .timeline-bullets li {
+      position: relative; padding-left: 18px;
+      color: var(--warm-gray); font-size: .9rem;
+      margin-bottom: 7px; line-height: 1.65;
+    }
+    .timeline-bullets li::before {
+      content: '▸';
+      position: absolute; left: 0;
+      color: var(--mint); font-size: .75rem; top: 2px;
+    }
+
+    /* ─── Education ─────────────────────────────────────────────── */
+    #education { background: var(--cream); }
+    .edu-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;
+    }
+    .edu-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+      border-top: 4px solid var(--mint);
+    }
+    .edu-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .edu-icon {
+      font-size: 1.6rem; color: var(--leaf); margin-bottom: 16px;
+    }
+    .edu-card h3 { font-family: var(--font-display); font-size: 1.15rem; color: var(--forest); margin-bottom: 6px; }
+    .edu-card .school { font-size: .9rem; color: var(--mint); font-weight: 500; margin-bottom: 4px; }
+    .edu-card .year { font-size: .82rem; color: var(--warm-gray); }
+
+    /* Certifications row */
+    .certs-row {
+      display: flex; flex-wrap: wrap; gap: 14px; margin-top: 48px;
+    }
+    .cert-pill {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--white);
+      border: 1.5px solid var(--sand);
+      border-radius: var(--radius-md);
+      padding: 12px 20px;
+      transition: var(--transition);
+      box-shadow: var(--shadow-card);
+    }
+    .cert-pill:hover { border-color: var(--mint); transform: translateY(-2px); }
+    .cert-pill i { color: var(--mint); font-size: 1.1rem; }
+    .cert-pill span { font-size: .87rem; font-weight: 500; color: var(--charcoal); }
+    .cert-pill small { display: block; font-size: .74rem; color: var(--warm-gray); }
+
+    /* ─── Contact ───────────────────────────────────────────────── */
+    #contact { background: var(--forest); }
+    #contact .section-title { color: var(--white); }
+    #contact .section-label { color: var(--sage); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+    }
+    .contact-info p {
+      color: rgba(255,255,255,.65); font-size: .97rem;
+      line-height: 1.8; margin-bottom: 36px;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 16px; }
+    .contact-link {
+      display: flex; align-items: center; gap: 14px;
+      color: rgba(255,255,255,.8); font-size: .93rem;
+      transition: color var(--transition);
+    }
+    .contact-link:hover { color: var(--mint); }
+    .contact-link-icon {
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,.08);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* Form */
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: .8rem; font-weight: 600; color: var(--sage); letter-spacing: .08em; }
+    .form-group input,
+    .form-group textarea {
+      background: rgba(255,255,255,.07);
+      border: 1.5px solid rgba(255,255,255,.15);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      color: var(--white);
+      font-family: var(--font-body); font-size: .93rem;
+      transition: border-color var(--transition);
+      outline: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,.3); }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--mint); }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+
+    .btn-form {
+      background: var(--mint); color: var(--forest);
+      font-weight: 600; padding: 14px;
+      border-radius: var(--radius-sm);
+      font-size: .95rem; cursor: pointer;
+      border: none; transition: var(--transition);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .btn-form:hover { background: var(--sage); transform: translateY(-2px); }
+
+    .form-success {
+      display: none;
+      text-align: center; padding: 24px;
+      background: rgba(82,183,136,.15);
+      border: 1px solid var(--mint);
+      border-radius: var(--radius-md);
+      color: var(--mint); font-weight: 500;
+    }
+
+    /* ─── Footer ────────────────────────────────────────────────── */
+    footer {
+      background: #111f19;
+      padding: 28px 0;
+      text-align: center;
+    }
+    footer p { color: rgba(255,255,255,.35); font-size: .82rem; }
+
+    /* ─── Scroll animation ──────────────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── Responsive ────────────────────────────────────────────── */
+    @media (max-width: 860px) {
+      section { padding: 72px 0; }
+      .about-grid,
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-float { display: none; }
+      .hero-stats { gap: 32px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 540px) {
+      .hero-stats { flex-wrap: wrap; gap: 24px; }
+      .btn { padding: 12px 22px; font-size: .85rem; }
+      .certs-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════
+       NAV BAR
+  ════════════════════════════════════════════════════ -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-logo">M. Moamen</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile overlay nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about"      class="mob-link">About</a>
+    <a href="#skills"     class="mob-link">Skills</a>
+    <a href="#experience" class="mob-link">Experience</a>
+    <a href="#education"  class="mob-link">Education</a>
+    <a href="#contact"    class="mob-link">Contact</a>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fa-solid fa-dumbbell"></i>
+          Physical Education Teacher & Coach
+        </div>
+
+        <h1 class="hero-name">
+          Mahmoud<br><em>Moamen</em>
+        </h1>
+
+        <p class="hero-summary">
+          Inspiring the next generation through movement, discipline, and sport.
+          Dedicated PE educator helping 300+ students discover the joy of physical
+          fitness and teamwork across Grades 1–9.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">
+            <i class="fa-solid fa-envelope"></i> Get In Touch
+          </a>
+          <a href="#" class="btn btn-outline" id="cvDownload" onclick="alert('Attach your CV PDF to enable this download!')">
+            <i class="fa-solid fa-download"></i> Download CV
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">300+</div>
+            <div class="stat-label">Students Taught</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">40%</div>
+            <div class="stat-label">Participation Boost</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">3+</div>
+            <div class="stat-label">Certifications</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════
+       ABOUT
+  ════════════════════════════════════════════════════ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+
+        <!-- Visual card -->
+        <div class="about-visual reveal">
+          <div class="about-card">
+            <div class="about-card-icon">
+              <i class="fa-solid fa-person-running"></i>
+            </div>
+            <h3>Passionate About Physical Literacy</h3>
+            <p>
+              Believing that movement is a fundamental human right, I strive to build
+              environments where every student—regardless of ability—can thrive, grow,
+              and develop a lifelong love of sport.
+            </p>
+          </div>
+          <div class="about-float">
+            <div class="num">2+</div>
+            <div class="lbl">Years Teaching</div>
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="about-text reveal">
+          <p class="section-label">About Me</p>
+          <h2 class="section-title" style="margin-bottom:24px;">
+            Educator, Coach &amp; Youth Developer
+          </h2>
+          <p>
+            I'm a Physical Education teacher currently at Sallam Private School in Sharqia, Egypt,
+            where I deliver dynamic PE programs for over 300 students across Grades 1–9. My approach
+            blends national curriculum standards with international best practices to create inclusive,
+            engaging lessons that challenge every learner.
+          </p>
+          <p>
+            Beyond the classroom, I initiated and manage an inter-class football league that boosted
+            extracurricular participation by 40%—proof that sport has the power to build community.
+            I hold certifications in First Aid & CPR, Sports Coaching (IOC), and professional English,
+            keeping me at the forefront of safe, world-class physical education.
+          </p>
+          <div class="about-highlights">
+            <div class="highlight-item"><i class="fa-solid fa-check"></i> Inclusive lesson planning for diverse learners</div>
+            <div class="highlight-item"><i class="fa-solid fa-check"></i> Committed to safeguarding & student wellbeing</div>
+            <div class="highlight-item"><i class="fa-solid fa-check"></i> Fluent in Arabic (native) and English</div>
+            <div class="highlight-item"><i class="fa-solid fa-check"></i> IOC-certified sports coach</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════
+       SKILLS
+  ════════════════════════════════════════════════════ -->
+  <section id="skills">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Competencies</p>
+        <h2 class="section-title">Skills & Expertise</h2>
+      </div>
+
+      <div class="skills-grid">
+
+        <!-- Teaching & Education -->
+        <div class="skill-card reveal">
+          <div class="skill-card-header">
+            <div class="skill-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+            <h3>Teaching & Education</h3>
+          </div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>PE Instruction</span><span>95%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:95%"></div></div>
+          </div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>Lesson Planning</span><span>90%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
+          </div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>Classroom Management</span><span>88%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div>
+          </div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>Student Engagement</span><span>92%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:92%"></div></div>
+          </div>
+        </div>
+
+        <!-- Sports & Fitness -->
+        <div class="skill-card reveal">
+          <div class="skill-card-header">
+            <div class="skill-icon"><i class="fa-solid fa-futbol"></i></div>
+            <h3>Sports & Fitness</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">Team Sports</span>
+            <span class="tag">Football</span>
+            <span class="tag">Health Promotion</span>
+            <span class="tag">Sports Coaching</span>
+            <span class="tag">Physical Fitness</span>
+            <span class="tag">Athletic Development</span>
+            <span class="tag">Competition Management</span>
+          </div>
+        </div>
+
+        <!-- Leadership & Communication -->
+        <div class="skill-card reveal">
+          <div class="skill-card-header">
+            <div class="skill-icon"><i class="fa-solid fa-users"></i></div>
+            <h3>Leadership & Communication</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">Youth Development</span>
+            <span class="tag">Teamwork</span>
+            <span class="tag">Leadership</span>
+            <span class="tag">Event Organisation</span>
+            <span class="tag">Child Safeguarding</span>
+            <span class="tag">Conflict Resolution</span>
+          </div>
+        </div>
+
+        <!-- Safety & Wellbeing -->
+        <div class="skill-card reveal">
+          <div class="skill-card-header">
+            <div class="skill-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+            <h3>Safety & Wellbeing</h3>
+          </div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>First Aid & CPR</span><span>Certified</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:100%"></div></div>
+          </div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>Safeguarding</span><span>Expert</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:95%"></div></div>
+          </div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar-label"><span>Inclusive Practices</span><span>90%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════
+       EXPERIENCE
+  ════════════════════════════════════════════════════ -->
+  <section id="experience">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Career</p>
+        <h2 class="section-title">Work Experience</h2>
+      </div>
+
+      <div class="timeline">
+
+        <!-- Job 1 -->
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-meta">
+            <span class="timeline-date">Aug 2024 — Present</span>
+            <span class="timeline-company">
+              <i class="fa-solid fa-school"></i> Sallam Private School, Sharqia
+            </span>
+          </div>
+          <h3 class="timeline-title">Physical Education Teacher</h3>
+          <ul class="timeline-bullets">
+            <li>Deliver engaging PE classes to 300+ students across Grades 1–9, integrating national and international curriculum standards.</li>
+            <li>Design inclusive, differentiated lesson plans that address diverse learning needs and physical abilities.</li>
+            <li>Foster teamwork, leadership, and sportsmanship through structured activities and competitive sports.</li>
+            <li>Launched and manage an inter-class football league, driving a 40% increase in extracurricular participation.</li>
+            <li>Uphold rigorous child safety and safeguarding standards across all PE activities and school-wide events.</li>
+          </ul>
+        </div>
+
+        <!-- Job 2 -->
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-meta">
+            <span class="timeline-date">Mar 2021 — May 2022</span>
+            <span class="timeline-company">
+              <i class="fa-solid fa-box"></i> Talabat, Cairo
+            </span>
+          </div>
+          <h3 class="timeline-title">Order Fulfillment Specialist</h3>
+          <ul class="timeline-bullets">
+            <li>Processed and managed customer orders accurately in a fast-paced, high-volume e-commerce environment.</li>
+            <li>Developed strong organisational skills and attention to detail that translate directly into classroom planning.</li>
+          </ul>
+        </div>
+
+        <!-- Job 3 -->
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-meta">
+            <span class="timeline-date">Jun 2021 — Nov 2021</span>
+            <span class="timeline-company">
+              <i class="fa-solid fa-shirt"></i> Kidstoon, Sharqia
+            </span>
+          </div>
+          <h3 class="timeline-title">Sales Specialist</h3>
+          <ul class="timeline-bullets">
+            <li>Provided tailored, personalised shopping experiences for families selecting children's clothing.</li>
+            <li>Built communication and customer-facing skills that now strengthen parent and student relationships.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════
+       EDUCATION
+  ════════════════════════════════════════════════════ -->
+  <section id="education">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Academic Background</p>
+        <h2 class="section-title">Education & Certifications</h2>
+      </div>
+
+      <div class="edu-grid">
+        <div class="edu-card reveal">
+          <div class="edu-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <h3>Bachelor of Physical Education</h3>
+          <div class="school">Al-Azhar University, Egypt</div>
+          <div class="year">Graduated 2023</div>
+        </div>
+      </div>
+
+      <!-- Certifications -->
+      <div class="certs-row">
+        <div class="cert-pill reveal">
+          <i class="fa-solid fa-heart-pulse"></i>
+          <div>
+            <span>First Aid & CPR</span>
+            <small>Certified · 2026</small>
+          </div>
+        </div>
+        <div class="cert-pill reveal">
+          <i class="fa-solid fa-medal"></i>
+          <div>
+            <span>Sports Coaching</span>
+            <small>International Olympic Committee · 2025</small>
+          </div>
+        </div>
+        <div class="cert-pill reveal">
+          <i class="fa-solid fa-language"></i>
+          <div>
+            <span>English for Career Development</span>
+            <small>University of Pennsylvania · 2024</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════
+       CONTACT
+  ════════════════════════════════════════════════════ -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Info -->
+        <div class="reveal">
+          <p class="section-label">Get In Touch</p>
+          <h2 class="section-title">Let's Connect</h2>
+          <p>
+            Whether you're a school looking for a dedicated PE educator, an organisation
+            exploring youth sports programs, or simply want to say hello — my inbox is
+            always open.
+          </p>
+          <div class="contact-links">
+            <a href="mailto:mahmoudmoamen71@gmail.com" class="contact-link">
+              <div class="contact-link-icon"><i class="fa-solid fa-envelope"></i></div>
+              mahmoudmoamen71@gmail.com
+            </a>
+            <a href="tel:+201501002947" class="contact-link">
+              <div class="contact-link-icon"><i class="fa-solid fa-phone"></i></div>
+              +20 150 100 2947
+            </a>
+            <div class="contact-link">
+              <div class="contact-link-icon"><i class="fa-solid fa-location-dot"></i></div>
+              Sharqia, Egypt
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="reveal">
+          <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="your@email.com" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" placeholder="What would you like to discuss?" required></textarea>
+            </div>
+            <button type="submit" class="btn-form">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+          <div class="form-success" id="formSuccess">
+            <i class="fa-solid fa-circle-check" style="font-size:1.5rem;margin-bottom:8px;"></i><br>
+            Message sent! I'll get back to you soon.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <p>© 2025 Mahmoud Moamen Al-Aswad · Crafted with care</p>
+    </div>
+  </footer>
+
+
+  <!-- ══════════════════════════════════════════════════
+       JAVASCRIPT
+  ════════════════════════════════════════════════════ -->
+  <script>
+    /* ── Navbar scroll effect ── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    /* ── Hamburger / mobile nav ── */
+    const hamburger  = document.getElementById('hamburger');
+    const mobileNav  = document.getElementById('mobileNav');
+    const mobLinks   = document.querySelectorAll('.mob-link');
+
+    hamburger.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    mobLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        hamburger.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    /* ── Scroll reveal ── */
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 60);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    /* ── Contact form ── */
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contactForm').style.display  = 'none';
+      document.getElementById('formSuccess').style.display  = 'block';
+    }
+
+    /* ── Active nav link on scroll ── */
+    const sections  = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+      });
+      navAnchors.forEach(a => {
+        a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--leaf)' : '';
+      });
+    });
+  </script>
+</body>
+</html>
